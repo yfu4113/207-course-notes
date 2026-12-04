@@ -1,29 +1,51 @@
+/**
+ * A rectangle, i.e. a parallelogram with four 90-degree angles.
+ */
 public class Rectangle {
-    private double width;
-    private double height;
+  private double width;
+  private double height;
 
-    public Rectangle(double w,double h){
-        this.width=w;
-        this.height=h;
-    }
+  /**
+   * Constructs a new rectangle.
+   *
+   * @param w the width of the rectangle
+   * @param h the height of the rectangle
+   */
+  public Rectangle(double w, double h) {
+    this.width = w;
+    this.height = h;
+  }
 
-    public double area(){
-        return width*height;
-    }
+  /**
+   * Returns the area of the rectangle.
+   *
+   * @return the area (width times height)
+   */
+  public double area() {
+    return width * height;
+  }
 
-    /**
-     * scales the rectangle
-     * @param factor
-     */
-    public void scale(double factor) {
-      width = width * factor;
-      height = height * factor;
-    }
+  /**
+   * Scales the rectangle.
+   *
+   * @param factor the scale factor to multiply the width and height by
+   */
+  public void scale(double factor) {
+    width = width * factor;
+    height = height * factor;
+  }
 
-    public boolean isLargerThan(Rectangle other){
-        if(area() > other.area())
-            return true;
-        else
-            return false;
+  /**
+   * Checks if the rectangle is larger than another.
+   *
+   * @param other the other rectangle to be compared with
+   * @return true if this rectangle is larger than the other, false if not
+   */
+  public boolean isLargerThan(Rectangle other) {
+    if (area() > other.area()) {
+      return true;
+    } else {
+      return false;
     }
+  }
 }
