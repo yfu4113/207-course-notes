@@ -109,7 +109,14 @@ public class NumberTriangle {
     //       value of wherever you ended up. An empty path means "stay here".
     //       Hint: String#charAt(int) and String#length() are all you need for the
     //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    NumberTriangle current = this;
+    for (int i = 0; i < path.length(); i++) {
+      if (path.charAt(i) == 'l') {
+        current = current.left;
+      }
+      current = current.right;
+    }
+    return current.getRoot();
   }
 
   /**
@@ -170,6 +177,7 @@ public class NumberTriangle {
     // TODO: define any variables that you want to use to keep track of things
     //       between iterations of the loop below (for example, the row of
     //       NumberTriangle objects that you built on the previous iteration).
+
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
