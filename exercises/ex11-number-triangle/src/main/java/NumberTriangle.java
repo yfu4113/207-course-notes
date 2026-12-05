@@ -178,22 +178,31 @@ public class NumberTriangle {
     //       between iterations of the loop below (for example, the row of
     //       NumberTriangle objects that you built on the previous iteration).
 
-
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
+    NumberTriangle[] prevRow = null;
 
     String line = br.readLine();
     while (line != null) {
-
-      // Remove this line when you are done; it is here so that the starter code
-      // prints the contents of the file when you run it.
-      System.out.println(line);
 
       // TODO: process the line. Splitting it on spaces gives you the numbers in
       //       this row; make a NumberTriangle for each one, then wire this row up
       //       as the children of the previous row. Remember the aliasing: the
       //       right child of one node is the left child of the next node over.
-
+      String[] parts = line.split(" ");
+      NumberTriangle[] currRow = new NumberTriangle[parts.length];
+      for (int i = 0; i < parts.length; i++) {
+        currRow[i] = new NumberTriangle(Integer.parseInt(parts[i]));
+      }
+      if (prevRow == null) {
+        top = currRow[0];
+      } else {
+        for (int i = 0; i < prevRow.length; i++) {
+          prevRow[i].setLeft(currRow[i]);
+          prevRow[i].setRight(currRow[i + 1]);
+        }
+      }
+      prevRow = currRow;
       // read the next line
       line = br.readLine();
     }
