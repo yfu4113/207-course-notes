@@ -67,6 +67,8 @@ public class OrderSummary {
     //      two loops, then consider Extract Method (13.2) on each one.
     for (int i = 0; i < itemPrices.length; i++) {
       subtotal += itemPrices[i];
+    }
+    for (int i = 0; i < itemPrices.length; i++) {
       if (itemPrices[i] >= 100.0) {
         premiumCount++;
       }
